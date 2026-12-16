@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debriefing · Workshop Nova Carreira · Moeda Forte</title>
+<meta name="description" content="Debriefing do lançamento Workshop Nova Carreira → Mentoria Moeda Forte (novembro/26). O maior lançamento da série: primeiro acima de R$ 1 milhão. Os números, a trajetória dos 4 lançamentos e o que escalar provou — e cobrou.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F1EA; --paper-2:#FBFAF6; --paper-3:#EFEBE2;
+    --ink:#1B1620; --ink-2:#3B3340; --ink-soft:#6A6072; --line:#E3DCD0; --line-2:#D5CCBD;
+    --plum:#7A1FA2; --plum-deep:#5A1478; --plum-wash:#F1E7F5;
+    --coral:#FF4D6D; --gold:#C08A1E;
+    --good:#1C8A54; --bad:#C7371F;
+    --c-ing:#2563EB; --c-men:#7A1FA2; --c-lem:#D97706; --c-wpp:#0891B2;
+    --sans:'Inter',system-ui,sans-serif; --disp:'Bricolage Grotesque',sans-serif; --mono:'JetBrains Mono',monospace;
+    --mw:1160px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;font-size:120%;}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--mw);margin:0 auto;padding:0 26px;}
+  .disp{font-family:var(--disp);font-weight:800;letter-spacing:-.02em;line-height:1.02;text-wrap:balance;}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--plum);}
+  a{color:inherit;}
+  ::selection{background:var(--plum);color:#fff;}
+
+  .hero{position:relative;padding:80px 0 56px;border-bottom:1px solid var(--line);overflow:hidden;}
+  .hero::before{content:"";position:absolute;top:-160px;right:-140px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(28,138,84,.12),transparent 68%);pointer-events:none;}
+  .hero::after{content:"";position:absolute;bottom:-200px;left:-120px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(122,31,162,.08),transparent 70%);pointer-events:none;}
+  .hero .eyebrow{margin-bottom:20px;display:inline-block;}
+  .hero h1{font-size:clamp(2.7rem,7.4vw,5.1rem);position:relative;}
+  .hero h1 .l2{display:block;color:var(--plum);position:relative;}
+  .hero h1 .l2::after{content:"";position:absolute;left:2px;bottom:.06em;width:.42em;height:.11em;background:var(--gold);border-radius:2px;}
+  .hero .thesis{max-width:66ch;margin-top:24px;font-size:1.1rem;color:var(--ink-2);}
+  .hero .thesis b{color:var(--ink);font-weight:600;}
+  .glance{display:flex;flex-wrap:wrap;gap:0;margin-top:42px;border:1px solid var(--line-2);border-radius:16px;overflow:hidden;background:var(--paper-2);}
+  .glance .g{flex:1 1 150px;padding:18px 22px;border-right:1px solid var(--line);}
+  .glance .g:last-child{border-right:none;}
+  .glance .k{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);}
+  .glance .n{font-family:var(--disp);font-weight:800;font-size:2rem;margin-top:5px;font-variant-numeric:tabular-nums;}
+  .glance .d{font-size:.78rem;color:var(--ink-soft);margin-top:1px;}
+  .glance .n.up{color:var(--good);} .glance .n.pl{color:var(--plum);} .glance .n.bad{color:var(--bad);} .glance .n.sm{font-size:1.5rem;line-height:1.1;}
+
+  .nav{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .nav .inner{max-width:var(--mw);margin:0 auto;padding:11px 26px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+  .nav .brand{font-family:var(--disp);font-weight:800;font-size:.95rem;margin-right:auto;letter-spacing:-.01em;}
+  .nav a{font-size:.8rem;font-weight:500;text-decoration:none;color:var(--ink-2);padding:6px 11px;border-radius:20px;transition:.15s;}
+  .nav a:hover{background:var(--plum-wash);color:var(--plum);}
+
+  section{padding:64px 0;border-bottom:1px solid var(--line);}
+  .shead{max-width:760px;margin-bottom:34px;}
+  .shead .rn{font-family:var(--mono);font-size:.78rem;color:var(--plum);letter-spacing:.1em;}
+  .shead h2{font-family:var(--disp);font-weight:800;font-size:clamp(1.8rem,4.2vw,2.7rem);margin-top:10px;}
+  .shead p{margin-top:14px;font-size:1.02rem;color:var(--ink-2);}
+  .shead p b{color:var(--ink);font-weight:600;}
+
+  .act{padding:60px 0 8px;border-bottom:none;}
+  .act .lab{font-family:var(--mono);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);}
+  .act h2{font-family:var(--disp);font-weight:800;font-size:clamp(2.1rem,5.6vw,3.4rem);margin-top:8px;line-height:1.02;}
+  .act h2 .ac{color:var(--plum);} .act h2 .gd{color:var(--good);}
+  .act p{margin-top:14px;font-size:1.05rem;color:var(--ink-2);max-width:64ch;}
+
+  .letter{background:var(--paper-2);border:1px solid var(--line-2);border-left:5px solid var(--good);border-radius:18px;padding:30px 34px;}
+  .letter p{font-size:1.05rem;color:var(--ink-2);line-height:1.62;} .letter p + p{margin-top:14px;} .letter b{color:var(--ink);font-weight:600;}
+  .letter .by{margin-top:20px;font-family:var(--mono);font-size:.76rem;color:var(--ink-soft);} .letter .by b{color:var(--plum);}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.6,.2,1),transform .7s cubic-bezier(.2,.6,.2,1);}
+  .reveal.in{opacity:1;transform:none;}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:0;border:1px solid var(--line-2);border-radius:18px;overflow:hidden;background:var(--paper-2);}
+  .stat{padding:22px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .stat .k{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);}
+  .stat .n{font-family:var(--disp);font-weight:800;font-size:2.2rem;margin-top:8px;font-variant-numeric:tabular-nums;line-height:1;}
+  .stat .n small{font-family:var(--sans);font-size:.9rem;font-weight:500;color:var(--ink-soft);}
+  .stat .d{font-size:.8rem;color:var(--ink-soft);margin-top:7px;}
+  .stat .n.up{color:var(--good);} .stat .n.pl{color:var(--plum);} .stat .n.gd{color:var(--good);} .stat .n.wn{color:var(--gold);} .stat .n.bad{color:var(--bad);}
+  .stat .n.sm{font-size:1.55rem;line-height:1.12;overflow-wrap:break-word;}
+
+  .callouts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;}
+  @media(max-width:680px){.callouts{grid-template-columns:1fr;}}
+  .call{padding:20px 22px;border-radius:16px;border:1px solid var(--line-2);background:var(--paper-2);}
+  .call .tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--plum);}
+  .call.good{border-color:rgba(28,138,84,.35);background:#F0F6F1;} .call.good .tag{color:var(--good);}
+  .call.warn{border-color:rgba(192,138,30,.4);background:#F8F2E4;} .call.warn .tag{color:var(--gold);}
+  .call.bad{border-color:rgba(199,55,31,.35);background:#F9EDEA;} .call.bad .tag{color:var(--bad);}
+  .call p{margin-top:8px;font-size:.94rem;color:var(--ink-2);} .call p b{color:var(--ink);font-weight:600;}
+
+  .tl{position:relative;padding-left:30px;}
+  .tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line-2);}
+  .tlrow{position:relative;padding:0 0 22px 22px;}
+  .tlrow:last-child{padding-bottom:0;}
+  .tlrow::before{content:"";position:absolute;left:-27px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--plum);}
+  .tlrow .dt{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--plum);font-weight:700;}
+  .tlrow .ti{font-family:var(--disp);font-weight:700;font-size:1.05rem;margin-top:3px;}
+  .tlrow .ds{font-size:.9rem;color:var(--ink-2);margin-top:3px;}
+
+  .funnel{display:flex;flex-direction:column;gap:11px;border:1px solid var(--line-2);border-radius:18px;background:var(--paper-2);padding:26px 24px;}
+  .fstep .lab{display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:5px;gap:10px;}
+  .fstep .lab .nmm{color:var(--ink-soft);} .fstep .lab .nmm b{color:var(--ink);font-family:var(--mono);font-weight:700;font-size:.95rem;}
+  .fstep .lab .rt{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);text-align:right;}
+  .ftrack{height:38px;background:var(--paper-3);border-radius:9px;overflow:hidden;}
+  .fbar{height:100%;display:flex;align-items:center;padding-left:14px;font-family:var(--mono);font-weight:700;font-size:.86rem;color:#fff;border-radius:9px;min-width:64px;white-space:nowrap;transition:width .9s cubic-bezier(.2,.6,.2,1);}
+  .fb1{background:var(--c-ing);} .fb2{background:var(--c-wpp);} .fb3{background:var(--good);} .fb4{background:var(--plum);}
+
+  .tblw{border:1px solid var(--line-2);border-radius:18px;overflow:hidden;background:var(--paper-2);overflow-x:auto;}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px;}
+  thead th{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);text-align:right;padding:13px 16px;background:var(--paper-3);font-weight:700;}
+  thead th:first-child{text-align:left;}
+  tbody td{padding:12px 16px;text-align:right;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;}
+  tbody td:first-child{text-align:left;font-weight:600;}
+  tbody tr:hover{background:var(--plum-wash);}
+  tbody tr.hi{background:var(--plum-wash);}
+  tbody tr.tot td{border-top:2px solid var(--line-2);font-weight:700;background:var(--paper-3);}
+  .up{color:var(--good);font-weight:700;} .dn{color:var(--bad);font-weight:700;}
+  th.col-nov,td.col-nov{background:rgba(122,31,162,.07);color:var(--ink);}
+  thead th.col-nov{color:var(--plum);}
+  tbody tr:hover td.col-nov{background:rgba(122,31,162,.13);}
+
+  .errs{display:grid;gap:16px;}
+  .err{display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:start;padding:22px 24px;border:1px solid var(--line-2);border-left:5px solid var(--gold);border-radius:16px;background:var(--paper-2);}
+  .err .no{font-family:var(--disp);font-weight:800;font-size:1.5rem;color:var(--gold);font-variant-numeric:tabular-nums;}
+  .err h4{font-family:var(--disp);font-weight:800;font-size:1.18rem;}
+  .err p{font-size:.92rem;color:var(--ink-2);margin-top:7px;} .err p b{color:var(--ink);font-weight:600;}
+  .err .fix{margin-top:11px;font-size:.86rem;color:var(--ink-2);border-left:2.5px solid var(--good);padding:3px 0 3px 13px;} .err .fix b{color:var(--good);}
+
+  .recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:14px;}
+  .rec{padding:22px;border-radius:16px;background:var(--paper-2);border:1px solid var(--line-2);}
+  .rec .rn2{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--plum);font-weight:700;}
+  .rec h4{font-family:var(--disp);font-weight:800;font-size:1.1rem;margin-top:6px;}
+  .rec p{font-size:.89rem;color:var(--ink-2);margin-top:8px;} .rec p b{color:var(--ink);font-weight:600;}
+
+  .proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:1px solid var(--line-2);border-radius:18px;overflow:hidden;background:var(--paper-2);margin-top:4px;}
+  .proj .pc{padding:20px 22px;border-right:1px solid var(--line);}
+  .proj .pc:last-child{border-right:none;}
+  .proj .pc.now{background:#F8F2E4;} .proj .pc.goal{background:#F0F6F1;}
+  .proj .pk{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);}
+  .proj .pv{font-family:var(--disp);font-weight:800;font-size:1.7rem;margin-top:6px;font-variant-numeric:tabular-nums;}
+  .proj .pd{font-size:.78rem;color:var(--ink-soft);margin-top:4px;}
+  .proj .pv.wn{color:var(--gold);} .proj .pv.good{color:var(--good);}
+
+  .persona{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+  .pers{background:var(--paper-2);border:1px solid var(--line-2);border-radius:14px;padding:20px 22px;}
+  .pers .pn{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--plum);font-weight:700;}
+  .pers .pv{font-family:var(--disp);font-weight:800;font-size:2rem;margin-top:8px;font-variant-numeric:tabular-nums;}
+  .pers .pd{font-size:.86rem;color:var(--ink-soft);margin-top:4px;}
+
+  .note{margin-top:22px;font-size:.82rem;color:var(--ink-soft);background:var(--paper-2);border:1px dashed var(--line-2);border-radius:14px;padding:18px 20px;line-height:1.55;}
+  .note b{color:var(--ink-2);}
+  .note.warn{border-color:rgba(192,138,30,.5);background:#FBF6EA;}
+
+  details.collapsible{border:1px solid var(--line-2);border-radius:18px;background:var(--paper-2);padding:2px 24px 14px;}
+  details.collapsible>summary{cursor:pointer;list-style:none;padding:16px 0 6px;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--plum);font-weight:700;display:flex;align-items:center;gap:10px;}
+  details.collapsible>summary::-webkit-details-marker{display:none;}
+  details.collapsible>summary::before{content:"▾";font-size:.85rem;transition:transform .2s;color:var(--plum);}
+  details.collapsible:not([open])>summary::before{transform:rotate(-90deg);}
+  details.collapsible>summary:hover{color:var(--plum-deep);}
+  details.collapsible>summary .hint{margin-left:auto;font-weight:500;letter-spacing:.06em;color:var(--ink-soft);text-transform:none;}
+  details.collapsible[open]>summary{margin-bottom:10px;}
+  details.collapsible .shead{margin-top:4px;}
+
+  .patterns{display:grid;grid-template-columns:repeat(auto-fit,minmax(246px,1fr));gap:14px;margin-top:22px;}
+  .patc{background:var(--paper-2);border:1px solid var(--line-2);border-radius:14px;padding:18px 20px;border-top:3px solid var(--pc,var(--plum));}
+  .patc .pn{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pc,var(--plum));font-weight:700;margin-bottom:7px;}
+  .patc h4{font-size:1rem;margin-bottom:5px;}
+  .patc p{font-size:.86rem;color:var(--ink-soft);line-height:1.55;}
+  .patc p b{color:var(--ink);font-weight:600;}
+
+  .foot{padding:56px 0 44px;}
+  .sig{font-family:var(--mono);font-size:.78rem;color:var(--ink-soft);letter-spacing:.04em;} .sig b{color:var(--plum);}
+  .foot-links{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px;}
+  .foot-links a{font-family:var(--mono);font-size:.8rem;font-weight:700;text-decoration:none;color:var(--plum);background:var(--plum-wash);border:1px solid var(--line-2);padding:8px 14px;border-radius:20px;}
+  .foot-links a:hover{background:var(--plum);color:#fff;}
+  .disclaim{font-size:.74rem;color:var(--ink-soft);margin-top:12px;max-width:74ch;line-height:1.55;}
+  @media print{
+    html{font-size:98%;}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    @page{size:A4;margin:11mm;}
+    .nav{display:none!important;}
+    .hero{padding-top:10px!important;}
+    section{padding:22px 0!important;}
+    .call,.err,.rec,.pat,.stat,.fstep,.letter,figure,img,table,tr{break-inside:avoid;}
+    h2,h3{break-after:avoid;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="inner">
+  <span class="brand">Cardô<span style="color:var(--plum)">.</span></span>
+  <a href="#placar">Placar</a>
+  <a href="#ingressos">Ingressos</a>
+  <a href="#workshop">Workshop</a>
+  <a href="#mentoria">Mentoria</a>
+  <a href="#trajetoria">Trajetória</a>
+  <a href="#leitura">A leitura</a>
+  <a href="#proximo">O próximo</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">Debriefing · Workshop Nova Carreira → Moeda Forte · Novembro 2026</span>
+  <h1 class="disp">O maior lançamento<span class="l2">da série inteira.</span></h1>
+  <p class="thesis">O Workshop Nova Carreira de novembro foi o <b>maior lançamento que já fizemos</b>: primeiro a passar de <b>R$ 1 milhão</b> em faturamento, com <b>2.052 ingressos</b> e <b>320 mentorias</b> — recorde em todas as frentes de volume. A tese deste documento é simples: <b>escalar funcionou</b>. E, como todo salto de escala, cobrou um preço em dois lugares — <b>comparecimento</b> e <b>conversão</b> — que agosto já provou que a gente sabe fazer melhor. É aí que mora o próximo nível.</p>
+  <div class="glance">
+    <div class="g"><div class="k">Faturamento</div><div class="n up sm">R$ 1.018.989</div><div class="d">88,5% da meta · 1º acima de R$ 1 mi</div></div>
+    <div class="g"><div class="k">Lucro do lançamento</div><div class="n pl sm">R$ 724.390</div><div class="d">maior da série · realizado</div></div>
+    <div class="g"><div class="k">ROI</div><div class="n up">2,46</div><div class="d">meta 2,58 · 2º melhor da série</div></div>
+    <div class="g"><div class="k">Ingressos</div><div class="n pl">2.052</div><div class="d">103% da meta · recorde</div></div>
+  </div>
+</div></header>
+
+<div class="wrap">
+
+  <!-- CARTA -->
+  <section style="border-bottom:none;padding-bottom:20px">
+    <div class="letter reveal">
+      <p>Esse foi o <b>melhor lançamento da história do projeto</b> — e a gente trouxe ele inteiro, com os números bons e com as duas coisas que dá pra fazer melhor, sem maquiar nenhuma das duas.</p>
+      <p>A leitura rápida: a gente <b>subiu o tráfego 55%</b> em relação a agosto e transformou isso em <b>recorde de ingressos (2.052), recorde de mentorias (320) e o primeiro faturamento acima de R$ 1 milhão</b> — e o <b>maior lucro</b> da série também. Prova de que o modelo aguenta escala. O preço de escalar apareceu em três pontos: o <b>ROI</b> (2,46) ficou logo atrás do pico de agosto (2,60), o <b>comparecimento</b> no workshop recuou em relação ao pico de agosto, e a <b>conversão de workshop → mentoria</b> caiu — natural quando o topo do funil cresce e esfria um pouco. Nenhum dos dois é furo de execução; são os ajustes que levam o próximo lançamento de recorde pra recorde com margem ainda melhor.</p>
+      <div class="by">Cardô Marketing · gestão de tráfego · para a equipe <b>Hire</b></div>
+    </div>
+  </section>
+
+  <!-- ATO 1 -->
+  <div class="act reveal"><div class="lab">Ato 1</div><h2 class="disp">Os <span class="ac">números</span> do lançamento</h2>
+    <p>Do ingresso do workshop à mentoria — captação, comparecimento, vendas, custo e a conferência com o Meta.</p></div>
+
+  <!-- LINHA DO TEMPO + PLACAR -->
+  <section id="placar">
+    <div class="shead reveal"><div class="rn">I</div><h2 class="disp">Linha do tempo e placar</h2>
+      <p>Modelo em dois degraus: vende-se o <b>ingresso do Workshop Nova Carreira</b> (front-end), e no workshop ao vivo faz-se o pitch da <b>Mentoria Moeda Forte</b> (back-end). A pré-venda da mentoria abriu antes do workshop; o carrinho ficou aberto depois.</p></div>
+    <div class="tl reveal" style="margin-bottom:34px">
+      <div class="tlrow"><div class="dt">26/10</div><div class="ti">Abertura — venda de ingressos + pré-venda</div><div class="ds">Tráfego e orgânico abrem a venda dos ingressos do workshop e a pré-venda da mentoria.</div></div>
+      <div class="tlrow"><div class="dt">21 e 22/11 · 9h–15h</div><div class="ti">Workshop Nova Carreira ao vivo (2 dias)</div><div class="ds">Dois dias de aula com o pitch da Moeda Forte; o carrinho da mentoria abre na sequência.</div></div>
+      <div class="tlrow"><div class="dt">21 → 30/11</div><div class="ti">Carrinho da mentoria aberto</div><div class="ds">Vendas automáticas + time comercial (que fecha a maior parte).</div></div>
+      <div class="tlrow"><div class="dt">até 06/12</div><div class="ti">Time comercial</div><div class="ds">Follow-up e fechamento do comercial se estende até 06/12.</div></div>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="k">Faturamento campanha</div><div class="n up sm">R$ 1.018.989</div><div class="d">meta R$ 1.152.000 · 88,5%</div></div>
+      <div class="stat"><div class="k">Investimento em tráfego</div><div class="n sm">R$ 157.560</div><div class="d">planejado R$ 176.000 · o nosso trabalho</div></div>
+      <div class="stat"><div class="k">Lucro do lançamento</div><div class="n pl sm">R$ 724.390</div><div class="d">meta R$ 830.080 · 87,3%</div></div>
+      <div class="stat"><div class="k">ROI</div><div class="n up">2,46</div><div class="d">meta 2,58 · R$ 2,46 por R$ 1</div></div>
+      <div class="stat"><div class="k">ROAS</div><div class="n gd">5,47</div><div class="d">meta 5,55 · em linha</div></div>
+      <div class="stat"><div class="k">CAC marketing</div><div class="n wn sm">R$ 446,71</div><div class="d">meta R$ 465 · 17,2% do ticket</div></div>
+    </div>
+  </section>
+
+  <!-- INGRESSOS -->
+  <section id="ingressos">
+    <div class="shead reveal"><div class="rn">II</div><h2 class="disp">Ingressos — encher o workshop</h2>
+      <p>A frente que a gente controla direto <b>bateu 103% da meta</b> e vendeu mais ingressos do que qualquer lançamento anterior. É aqui que o tráfego trabalha: <b>88% do investimento</b> foi para encher o workshop.</p></div>
+    <div class="stats reveal">
+      <div class="stat"><div class="k">Ingressos vendidos</div><div class="n up">2.052</div><div class="d">meta 2.000 · 102,6%</div></div>
+      <div class="stat"><div class="k">Via tráfego (ADS)</div><div class="n pl">1.584</div><div class="d">77% · orgânico 468 (23%)</div></div>
+      <div class="stat"><div class="k">Ticket médio ingresso</div><div class="n gd sm">R$ 31,98</div><div class="d">abaixo da meta de R$ 40</div></div>
+      <div class="stat"><div class="k">Grupo de WhatsApp</div><div class="n pl">1.542</div><div class="d">VIP 497 + START 1.045</div></div>
+    </div>
+    <div class="tblw reveal" style="margin-top:20px">
+      <table>
+        <thead><tr><th>Origem</th><th>VIP</th><th>START</th><th>Total</th><th>Share</th></tr></thead>
+        <tbody>
+          <tr><td>Tráfego (ADS)</td><td>411</td><td>1.173</td><td>1.584</td><td>77,2%</td></tr>
+          <tr><td>Orgânico</td><td>246</td><td>222</td><td>468</td><td>22,8%</td></tr>
+          <tr class="tot"><td>Total</td><td>657</td><td>1.395</td><td>2.052</td><td>100%</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.82rem;color:var(--ink-soft,#6b6b6b);margin-top:8px">Mais <b>57 compradores START fizeram upgrade p/ VIP</b> (R$ 20) — já contados no START, por isso não entram de novo no total.</p>
+    </div>
+    <div class="callouts reveal">
+      <div class="call good"><div class="tag">✓ Replicar</div><p><b>2.052 ingressos, recorde absoluto.</b> A estrutura de venda de ingresso (lotes START e VIP, Single Shot a R$ 9,90) aguentou o maior volume de tráfego já colocado.</p></div>
+      <div class="call good"><div class="tag">✓ Replicar</div><p><b>~74% dos compradores entraram no grupo de WhatsApp</b> (1.542 pessoas). O canal de aquecimento está montado e com conversão alta — é a alavanca do comparecimento.</p></div>
+    </div>
+    <div class="note reveal" style="border-style:solid;border-color:rgba(28,138,84,.3);background:#F0F6F1;margin-top:20px"><b style="color:var(--good)">Não foi sorte — foi acúmulo.</b> O salto de novembro é a soma de ajustes que a gente foi propondo lançamento após lançamento, cada um carregando o aprendizado do anterior. Um exemplo concreto: a entrada das <b>campanhas de video view</b> para aquecer o público antes da venda do ingresso — ideia que trouxemos da mentoria do Baldan — que melhorou direto a qualidade de quem chega no workshop. Vale puxar aqui, na apresentação, <b>o passo a passo das melhorias</b> que fomos somando desde os primeiros lançamentos: é isso que explica por que o recorde veio agora.</div>
+  </section>
+
+  <!-- WORKSHOP / COMPARECIMENTO -->
+  <section id="workshop">
+    <div class="shead reveal"><div class="rn">III</div><h2 class="disp">O workshop ao vivo</h2>
+      <p>Dois dias. Em presença <b>absoluta</b> foi recorde (pico de 800 ao vivo), mas em <b>% sobre a base</b> o dia 1 (36,3%) ficou abaixo do pico de agosto (48,6%) e cedeu mais no dia 2. Não é furo de execução — é a margem que escalar o topo de funil cobra, e que agosto já mostrou que dá pra recuperar.</p></div>
+    <div class="stats reveal">
+      <div class="stat"><div class="k">Comparecimento dia 1</div><div class="n wn sm">36,33%</div><div class="d">média 746 · agosto fez 48,6%</div></div>
+      <div class="stat"><div class="k">Comparecimento dia 2</div><div class="n wn sm">32,04%</div><div class="d">média 658 · agosto fez 43,8%</div></div>
+      <div class="stat"><div class="k">Ao vivo no pitch (dia 1)</div><div class="n pl">750</div><div class="d">pico de 800 pessoas</div></div>
+      <div class="stat"><div class="k">Conversão → grupo WPP</div><div class="n gd sm">~74%</div><div class="d">VIP 73,96% · START 74,80%</div></div>
+    </div>
+    <div class="callouts reveal">
+      <div class="call good"><div class="tag">✓ O que deu certo</div><p><b>Maior presença absoluta da série:</b> média de 746 no dia 1 e pico de <b>800 ao vivo</b> (agosto: 741). O grupo de WhatsApp puxou volume forte — 750 pessoas no pitch.</p></div>
+      <div class="call warn"><div class="tag">▲ O que melhorar</div><p><b>O dia 2 caiu pra 32%.</b> A própria equipe já anotou: começar os lembretes antes e reforçar a cascata para segurar a presença no segundo dia, onde parte das vendas se decide.</p></div>
+    </div>
+    <div class="note reveal"><b>Leitura do tráfego (olhando os 4 lançamentos):</b> o comparecimento anda junto com o tamanho e o aquecimento do topo de funil. Novembro trouxe o <b>maior grupo de WhatsApp da série</b> (1.542 vs 987 em agosto) — e grupo maior esfria mais rápido, por isso o dia 2 sentiu. O canal de presença já converte alto (~74% entram no grupo); o que falta não é estrutura, é <b>cadência de lembrete</b> e dar um motivo pra pessoa aparecer no dia 2. É um ajuste nosso, do tráfego e do fluxo — e é o que a gente detalha na seção de comparecimento mais pra frente.</div>
+  </section>
+
+  <!-- MENTORIA -->
+  <section id="mentoria">
+    <details open class="collapsible reveal">
+      <summary>IV · A mentoria — a venda que o comercial fecha <span class="hint">clique na setinha pra ocultar</span></summary>
+      <div class="shead"><h2 class="disp" style="font-size:clamp(1.7rem,4vw,2.4rem)">Onde está o dinheiro</h2>
+        <p><b>320 mentorias</b> (80% da meta de 400), somando <b>R$ 953 mil</b> brutos — 94% de todo o faturamento. Metade foi vendida <b>antes mesmo do workshop</b>, na pré-venda. O fechamento é da operação comercial (não do tráfego): <b>81% sai pelo time de vendas</b>.</p></div>
+      <div class="stats">
+        <div class="stat"><div class="k">Mentorias (total)</div><div class="n pl">320<small> / 400</small></div><div class="d">pré-venda 160 + carrinho 160</div></div>
+        <div class="stat"><div class="k">Faturamento mentoria</div><div class="n up sm">R$ 953.365</div><div class="d">pré R$ 467.912 + carrinho R$ 485.452</div></div>
+        <div class="stat"><div class="k">Ticket médio</div><div class="n sm">R$ 2.411–2.742</div><div class="d">pré-venda / pós-pitch</div></div>
+        <div class="stat"><div class="k">Fechado pelo comercial</div><div class="n pl">81,3%</div><div class="d">automático é minoria</div></div>
+      </div>
+      <div class="callouts">
+        <div class="call good"><div class="tag">✓ Destaque</div><p><b>A pré-venda sozinha fez R$ 467 mil</b> (160 mentorias) antes do workshop acontecer. É dinheiro na mesa com risco baixo — vale proteger e ampliar essa janela no próximo.</p></div>
+        <div class="call warn"><div class="tag">▲ Observação</div><p><b>24 mentorias saíram na ação de sábado (21)</b> com o formulário de presença. A dinâmica ao vivo converte — reforça por que segurar o comparecimento do dia 2 importa tanto.</p></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ONDE FOI O TRÁFEGO + META -->
+  <section>
+    <div class="shead reveal"><div class="rn">V</div><h2 class="disp">Onde foi o tráfego — e a conferência com o Meta</h2>
+      <p>O investimento da planilha (<b>R$ 157.560</b>) <b>bate com o Meta</b>. Somando todas as campanhas do lançamento nas duas contas (Hire + Malu), o Meta registra <b>US$ 29.177,57</b> — que ao câmbio do início do lançamento (R$ 5,40) dá <b>R$ 157.559</b>. Confere.</p></div>
+    <div class="tblw reveal">
+      <table>
+        <thead><tr><th>Etapa</th><th>Investido (US$)</th><th>Em real (R$ 5,40)</th><th>Share</th></tr></thead>
+        <tbody>
+          <tr><td>Ingresso · encher o workshop</td><td>25.618,25</td><td>R$ 138.339</td><td>88,0%</td></tr>
+          <tr><td>Mentoria · venda direta</td><td>2.735,30</td><td>R$ 14.771</td><td>9,4%</td></tr>
+          <tr><td>Lembrete · comparecimento</td><td>733,74</td><td>R$ 3.962</td><td>2,5%</td></tr>
+          <tr><td>WhatsApp · recuperação/diagnóstico</td><td>90,28</td><td>R$ 488</td><td>0,3%</td></tr>
+          <tr class="tot"><td>Total do tráfego</td><td>29.177,57</td><td>R$ 157.559</td><td>100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note reveal"><b>Como ler o share:</b> 88% do tráfego vai para <b>vender ingresso</b>, não para vender a mentoria direto. O modelo é esse — paga-se pra encher o workshop, e a mentoria (ticket de ~R$ 2,6 mil) é vendida ao vivo no pitch e pelo time comercial. Por isso 81% das mentorias fecham pelo comercial, e o tráfego de "mentoria direta" é só 9% da verba.</div>
+
+    <div class="shead reveal" style="margin-top:46px"><h2 class="disp" style="font-size:1.8rem">Vendas por público — quente × frio</h2>
+      <p>Quase toda venda de ingresso foi atribuída ao <b>público frio / Advantage+</b>, e pouquíssima ao público quente dedicado. Isso parece estranho — mas tem uma explicação que vale deixar clara.</p></div>
+    <div class="tblw reveal">
+      <table>
+        <thead><tr><th>Público (venda de ingresso)</th><th>Investido</th><th>Vendas</th><th>Share</th><th>CPA</th></tr></thead>
+        <tbody>
+          <tr><td>Frio / Advantage+ <span style="font-weight:400;color:var(--ink-soft)">— inclui o Single Shot R$ 9,90 (726 sozinho)</span></td><td>R$ 131.566</td><td>2.082</td><td>97,2%</td><td>R$ 63,19</td></tr>
+          <tr><td>Quente — campanhas dedicadas de público quente</td><td>R$ 6.772</td><td>59</td><td>2,8%</td><td>R$ 114,78</td></tr>
+          <tr class="tot"><td>Total atribuído (Meta)</td><td>R$ 138.339</td><td>2.141</td><td>100%</td><td>R$ 64,61</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note reveal"><b>Leitura do CPA:</b> o <b>CPA do lançamento</b> (ingresso) ficou em <b>R$ 64,61</b> por venda atribuída no Meta — <b>abaixo da meta de R$ 71</b>. O <b>frio / Advantage+</b> puxa o custo pra baixo (<b>R$ 63,19</b>) por rodar no volume; o <b>quente dedicado</b> sai mais caro (<b>R$ 114,78</b>), natural num público pequeno e específico. Sobre os <b>ingressos pagos reais</b> (2.052, Hotmart), o CPA do lançamento é <b>R$ 67,42</b> — ainda abaixo da meta. Investido por público é o gasto lifetime no Meta (câmbio R$ 5,40); soma R$ 138.339, igual à planilha e à dashboard.</div>
+    <div class="note reveal" style="margin-top:14px;border-style:solid;border-color:rgba(192,138,30,.45);background:#FBF6EA"><b>Por que tão poucas vendas no público quente?</b> Não é que o quente não compra — é <b>onde a venda é contabilizada</b>. A gente rodou <b>campanhas de video view</b> que esquentaram muita gente (viraram público morno/quente). Na hora de vender, a gente roda forte em <b>Advantage+</b>, que é um público aberto — e o Advantage <b>captura justamente essas pessoas já aquecidas</b> dentro dele. Resultado: a venda aparece atribuída ao "frio/Advantage", não à campanha de público quente dedicada. <b>O aquecimento funcionou</b> — ele só migrou a conversão pra dentro do Advantage, que fica com uma fatia cada vez maior de gente quente. Por isso a verba de quente dedicado pode ficar enxuta: o Advantage já está cheio de quem o video view esquentou.</div>
+    <div class="note reveal" style="margin-top:14px"><b>Nota — a mentoria é o contrário:</b> das 11 vendas diretas da mentoria, a maioria vem de <b>retargeting quente</b> (checkout, compradores, envolvidos 30 dias). Faz sentido: ingresso barato (R$ 9,90) vende no volume do Advantage; mentoria de R$ 2,4 mil fecha com quem já está quente.</div>
+
+    <div class="shead reveal" style="margin-top:46px"><h2 class="disp" style="font-size:1.8rem">Vendas pelo tráfego — a venda direta da mentoria</h2>
+      <p>Além da mentoria vendida no pitch, uma fatia é vendida <b>direto pelo tráfego</b> (remarketing + checkout direto). Aqui a gente mede pelas <b>6 vendas confirmadas no Hotmart</b> — a verdade financeira — contra o investimento de todas as campanhas de venda direta, e testa a <b>regra dos 30%</b> (o CAC não pode passar de 30% do preço do produto).</p></div>
+    <div class="stats reveal">
+      <div class="stat"><div class="k">Investido (venda direta)</div><div class="n sm">R$ 6.763</div><div class="d">remarketing + checkout da mentoria</div></div>
+      <div class="stat"><div class="k">Vendas (Hotmart)</div><div class="n pl">6</div><div class="d">confirmadas e pagas</div></div>
+      <div class="stat"><div class="k">ROAS do tráfego de venda</div><div class="n pl">2,16x</div><div class="d">R$ 14.609 nas 6 vendas</div></div>
+      <div class="stat"><div class="k">CAC por venda</div><div class="n wn sm">R$ 1.127</div><div class="d">teto da regra 30% = R$ 730</div></div>
+    </div>
+    <div class="shead reveal" style="margin-top:30px"><h2 class="disp" style="font-size:1.4rem">Cenário Hotmart (6) × Cenário Pixel (11)</h2>
+      <p>A mesma verba, contada das duas formas. O Hotmart é a verdade financeira; o pixel é o teto da atribuição.</p></div>
+    <div class="tblw reveal">
+      <table>
+        <thead><tr><th>Mesma verba: R$ 6.763</th><th>6 vendas · Hotmart</th><th>11 vendas · Pixel</th></tr></thead>
+        <tbody>
+          <tr><td>Faturamento atribuído</td><td>R$ 14.609</td><td>R$ 26.151</td></tr>
+          <tr><td>ROAS do tráfego de venda</td><td>2,16x</td><td>3,87x</td></tr>
+          <tr><td>CAC por venda</td><td>R$ 1.127</td><td>R$ 615</td></tr>
+          <tr><td>Regra dos 30% (teto R$ 730)</td><td class="dn">estoura</td><td class="up">passa</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note warn reveal"><b>Por que o Hotmart marca 6 e o Pixel marca 11?</b> São duas formas de contar. O <b>Hotmart</b> é a plataforma de pagamento: conta só a venda <b>realmente paga</b>, atribuída de forma determinística (pelo link/checkout). É a verdade do dinheiro. O <b>Pixel do Meta</b> conta por <b>atribuição probabilística com janela</b> (ex.: 7 dias de clique / 1 dia de visualização): credita a venda a quem <b>viu ou clicou</b> no anúncio dentro da janela, mesmo que a compra tenha vindo por outro caminho. E tem mais: o <b>pixel é o mesmo nas duas contas</b> (Hire + Malu), então uma mesma venda pode ser reivindicada pelas campanhas das duas — <b>dupla contagem</b>. Por isso o pixel infla (11 ≥ 6). <b>Pra faturamento, vale o Hotmart; o pixel serve pra otimizar a campanha, não pra fechar a conta.</b></div>
+    <div class="note reveal"><b>O que isso diz:</b> vender a mentoria <b>direto no tráfego</b> é complemento, não motor — por isso só 9% da verba vai pra lá. O ingresso, de propósito, roda no <b>prejuízo</b> (ROAS ~0,47: paga-se pra encher o workshop). Quem fecha a conta é o modelo <b>blended</b>: os R$ 157.560 de tráfego dão um <b>CAC marketing de R$ 446,71 por mentoria</b>, só <b>17,2% do ticket</b> — folga enorme dentro da regra dos 30%. É esse número que prova a estratégia.</div>
+  </section>
+
+  <!-- ATO 2 -->
+  <div class="act reveal" id="trajetoria"><div class="lab">Ato 2</div><h2 class="disp">A <span class="gd">leitura</span>: quatro lançamentos lado a lado</h2>
+    <p>Jan → Maio → Agosto → Novembro. O que a trajetória mostra sobre o que escalar entregou — e o que cobrou.</p></div>
+
+  <section>
+    <div class="shead reveal"><h2 class="disp" style="font-size:1.9rem">A trajetória da série</h2>
+      <p>Novembro é recorde em <b>quase tudo que é volume e resultado</b>. As duas linhas onde ele não lidera — comparecimento e conversão — são exatamente o que agosto já fez melhor. Esse é o mapa do próximo nível.</p></div>
+    <div class="tblw reveal">
+      <table>
+        <thead><tr><th>Métrica</th><th>Jan 26</th><th>Maio 26</th><th>Agosto 26</th><th class="col-nov">Nov 26</th></tr></thead>
+        <tbody>
+          <tr><td>Ingressos vendidos</td><td>990</td><td>1.354</td><td>1.355</td><td class="col-nov">2.052</td></tr>
+          <tr><td>Mentorias (total)</td><td>306</td><td>290</td><td>275</td><td class="col-nov">320</td></tr>
+          <tr><td>Pessoas no WhatsApp</td><td>666</td><td>1.105</td><td>987</td><td class="col-nov">1.542</td></tr>
+          <tr><td>Comparecimento dia 1</td><td>46,2%</td><td>48,6%</td><td class="up">48,6%</td><td class="col-nov">36,3%</td></tr>
+          <tr><td>Comparecimento dia 2</td><td>39,9%</td><td>41,2%</td><td class="up">43,8%</td><td class="col-nov">32,0%</td></tr>
+          <tr><td>Conversão workshop → mentoria</td><td class="up">11,1%</td><td>6,3%</td><td>8,0%</td><td class="col-nov">5,7%</td></tr>
+          <tr><td>Investimento em tráfego</td><td>R$ 72.408</td><td>R$ 94.853</td><td>R$ 101.723</td><td class="col-nov">R$ 157.560</td></tr>
+          <tr><td>Faturamento campanha</td><td>R$ 799.929</td><td>R$ 884.589</td><td>R$ 758.393</td><td class="col-nov">R$ 1.018.989</td></tr>
+          <tr><td>Lucro do lançamento</td><td>R$ 506.985</td><td>R$ 566.213</td><td>R$ 547.459</td><td class="col-nov">R$ 724.390</td></tr>
+          <tr><td>ROI</td><td>1,73</td><td>1,78</td><td class="up">2,60</td><td class="col-nov">2,46</td></tr>
+          <tr><td>CAC marketing</td><td class="up">R$ 273</td><td>R$ 367</td><td>R$ 403</td><td class="col-nov">R$ 447</td></tr>
+          <tr><td>Ticket médio</td><td>R$ 2.367</td><td>R$ 2.770</td><td>R$ 2.602</td><td class="col-nov">R$ 2.602</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note reveal"><b>Lucro e ROI de novembro — fechados.</b> Os R$ 724.390 de lucro e o ROI de 2,46 já estão com <b>tudo lançado</b>: tráfego (R$ 157.560), comissões do time comercial (R$ 60.213), taxas de plataforma (R$ 68.657), ferramentas e equipe — custo total de <b>R$ 294.600</b>. É o <b>maior lucro da série</b>; o ROI ficou logo atrás do pico de agosto (2,60), efeito natural de rodar o maior volume já captado. Todos os quatro lançamentos estão comparados com tudo fechado.</div>
+  </section>
+
+  <section id="leitura">
+    <div class="shead reveal"><div class="rn">VI</div><h2 class="disp">O custo de escalar — três ajustes</h2>
+      <p>Nenhum é erro de execução. São os três lugares onde crescer o funil cobrou um pedágio, e que, afinados, levam o próximo lançamento ainda mais longe.</p></div>
+    <div class="errs reveal">
+      <div class="err">
+        <div class="no">1</div>
+        <div>
+          <h4>Comparecimento recuou do pico de agosto</h4>
+          <p>Agosto fez <b>48,6% / 43,8%</b> (dia 1 / dia 2). Novembro fez <b>36,3% / 32,0%</b> — em presença absoluta foi recorde (pico de 800 ao vivo), mas em % sobre a base, abaixo do que agosto já conseguiu. Com um topo de funil maior (1.542 no WhatsApp vs 987 em agosto), segurar presença fica mais difícil, e o dia 2 sente mais.</p>
+          <div class="fix"><b>Afinar:</b> cascata de lembretes começando antes (D-2/D-1), reforço "estamos ao vivo agora", e um incentivo de presença específico para o <b>dia 2</b>.</div>
+        </div>
+      </div>
+      <div class="err">
+        <div class="no">2</div>
+        <div>
+          <h4>Conversão workshop → mentoria caiu para 5,7%</h4>
+          <p>Foi 8,0% em agosto e 11,1% no Jan. Quando o volume de ingressos salta (2.052), entra mais gente de intenção menor, e a taxa sobre a base cai. O número <b>absoluto</b> de mentorias cresceu (320, recorde), mas a eficiência por pessoa diminuiu.</p>
+          <div class="fix"><b>Afinar:</b> qualificar um pouco mais na entrada e recuperar as taxas de conversão que agosto provou possíveis — o volume já está; falta converter melhor dentro dele.</div>
+        </div>
+      </div>
+      <div class="err">
+        <div class="no">3</div>
+        <div>
+          <h4>CAC subiu para R$ 447</h4>
+          <p>A escada vem subindo (R$ 273 → 367 → 403 → <b>447</b>). É esperado ao escalar verba, e ainda está <b>abaixo da meta</b> (R$ 465) e vale só <b>17,2% do ticket</b> — folga enorme. Mas é a linha a vigiar se a verba continuar subindo.</p>
+          <div class="fix"><b>Afinar:</b> com comparecimento e conversão de volta ao patamar de agosto, o CAC cai sozinho — mais mentorias pela mesma verba.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATO 3 -->
+  <div class="act reveal" id="proximo"><div class="lab">Ato 3</div><h2 class="disp">O <span class="ac">próximo</span>: segurar a escala</h2>
+    <p>O que manter idêntico, o que afinar, e quem é o público que a gente está vendo repetir lançamento após lançamento.</p></div>
+
+  <!-- A ALAVANCA -->
+  <section>
+    <div class="shead reveal"><div class="rn">VII</div><h2 class="disp">A alavanca: as taxas de agosto no volume de novembro</h2>
+      <p>Novembro provou o <b>volume</b>. Agosto provou as <b>taxas</b>. O próximo lançamento é a junção dos dois: manter o topo de funil recorde e recuperar comparecimento e conversão — sem precisar de mais verba.</p></div>
+    <div class="proj reveal">
+      <div class="pc"><div class="pk">Comparecimento d2</div><div class="pv wn">32%</div><div class="pd">hoje · agosto fez 44%</div></div>
+      <div class="pc"><div class="pk">Conversão → mentoria</div><div class="pv wn">5,7%</div><div class="pd">hoje · agosto fez 8,0%</div></div>
+      <div class="pc goal"><div class="pk">O alvo</div><div class="pv good">volume Nov</div><div class="pd">+ taxas de agosto</div></div>
+      <div class="pc goal"><div class="pk">Upside</div><div class="pv good">mais mentorias</div><div class="pd">pela mesma verba</div></div>
+    </div>
+    <div class="note reveal"><b>Como ler:</b> a mesma base de 2.052 ingressos convertendo como agosto convertia renderia mais mentorias <b>sem gastar R$ 1 a mais em tráfego</b>. Não é sobre captar mais — é sobre fazer quem já entrou <b>aparecer e converter</b> no nível que já alcançamos antes. É o melhor retorno sobre esforço pro próximo.</div>
+  </section>
+
+  <!-- COMO AUMENTAR O COMPARECIMENTO -->
+  <section>
+    <div class="shead reveal"><div class="rn">VIII</div><h2 class="disp">Como aumentar o comparecimento</h2>
+      <p>O plano de ataque do nº 1 da lista. Duas frentes: <b>fazer aparecer mais gente</b> (cadência de presença) e <b>fazer aparecer gente mais quente</b> (nível de consciência) — pra que quem chega no pitch já esteja pronto pra decidir.</p></div>
+    <div style="margin-bottom:4px;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--plum);font-weight:700">Frente A · fazer aparecer mais gente</div>
+    <div class="patterns reveal">
+      <div class="patc" style="--pc:var(--plum)"><div class="pn">01 · Lembrete</div><h4>Cascata começando antes</h4><p>WhatsApp + e-mail em cascata: <b>D-2, D-1, 3h antes, 30min antes e "estamos ao vivo agora"</b>. O grupo de 1.542 já existe — é o mais barato e o de maior impacto, principalmente no dia 2.</p></div>
+      <div class="patc" style="--pc:var(--plum)"><div class="pn">02 · Compromisso</div><h4>Confirmação ativa de presença</h4><p>Pedir pra responder <b>"VOU"</b> no grupo ou clicar em "confirmar presença". Quem se compromete publicamente aparece muito mais — e dá pra segmentar os lembretes de quem não confirmou.</p></div>
+      <div class="patc" style="--pc:var(--plum)"><div class="pn">03 · Incentivo do dia 2</div><h4>Bônus só pra quem está ao vivo</h4><p>Material exclusivo, sorteio ou condição relâmpago anunciada <b>só na aula do dia 2</b> — que foi onde a presença cedeu (32% vs 36% do dia 1). Cria motivo concreto pra voltar.</p></div>
+    </div>
+    <div style="margin:26px 0 4px;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700">Frente B · fazer aparecer gente mais quente</div>
+    <div class="patterns reveal">
+      <div class="patc" style="--pc:var(--gold)"><div class="pn">04 · Consciência</div><h4>Esquentar antes do pitch</h4><p>Sequência de conteúdo (problema → solução) no grupo e no e-mail nos dias que antecedem o workshop, pra pessoa chegar <b>com nível de consciência mais alto</b>. Lead que já entende o problema decide mais rápido no pitch. <b>A pesquisar e desenhar pro próximo.</b></p></div>
+      <div class="patc" style="--pc:var(--gold)"><div class="pn">05 · Criativo</div><h4>Qualificar já no anúncio</h4><p>Reforçar video view e os ângulos que atraem intenção real (ex.: <b>vagas de entrada</b> e o criativo da <b>fofoca</b>, do perfil da Hire). Topo de funil mais qualificado = menos lead frio que não aparece.</p></div>
+      <div class="patc" style="--pc:var(--gold)"><div class="pn">06 · Aquecimento do grupo</div><h4>Grupo grande não pode esfriar</h4><p>Com 1.542 pessoas, o grupo esfria rápido. 2–3 dias de interação, prévias e contagem regressiva mantêm a expectativa — grupo frio não comparece, e foi o que pesou no dia 2.</p></div>
+    </div>
+    <div class="note reveal"><b>O alvo:</b> recuperar os <b>48,6% / 43,8%</b> de comparecimento que agosto provou possíveis, agora sobre a base recorde de novembro — e, com a Frente B, melhorar a <b>conversão workshop → mentoria</b> (que caiu pra 5,7%) trazendo gente mais pronta pro pitch. Essas duas frentes, sem R$ 1 a mais de verba, são o caminho de recorde pra recorde com margem melhor.</div>
+  </section>
+
+  <!-- QUEM VEIO -->
+  <section>
+    <div class="shead reveal"><h2 class="disp" style="font-size:1.8rem">Quem veio (e continua vindo)</h2>
+      <p>O perfil se mantém estável lançamento após lançamento — o que facilita calibrar criativo e oferta. Dados da pesquisa de inscritos (perfil consistente entre maio e agosto).</p></div>
+    <div class="persona reveal">
+      <div class="pers"><div class="pn">Objetivo nº 1</div><div class="pv">51,6%</div><div class="pd">querem <b>conquistar um trabalho remoto</b> — o foco não muda</div></div>
+      <div class="pers"><div class="pn">Faixa etária</div><div class="pv">30–35</div><div class="pd">principal faixa, seguida de 25–29 anos</div></div>
+      <div class="pers"><div class="pn">Renda subindo</div><div class="pv">20%</div><div class="pd">ganham R$ 10 mil+ (era 17,7%) — público aquecendo</div></div>
+      <div class="pers"><div class="pn">Pesquisa Nov</div><div class="pv">890</div><div class="pd">respostas (43%) — <b>melhorar</b> a taxa no próximo</div></div>
+    </div>
+  </section>
+
+  <!-- MANTER / ATACAR -->
+  <section>
+    <div class="shead reveal"><div class="rn">IX</div><h2 class="disp">O plano do próximo (Workshop de janeiro/27)</h2>
+      <p>Três coisas pra manter idênticas e três pra afinar.</p></div>
+    <div style="margin-bottom:10px;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--good);font-weight:700">✓ Manter (funcionou)</div>
+    <div class="recs reveal">
+      <div class="rec"><div class="rn2">Ingressos</div><h4>Estrutura de venda</h4><p>Lotes START/VIP + Single Shot a R$ 9,90. Encheu o workshop com recorde de volume a CAC dentro da meta. Volta igual.</p></div>
+      <div class="rec"><div class="rn2">Pré-venda</div><h4>A janela antes do workshop</h4><p>R$ 467 mil (160 mentorias) fechados antes do ao vivo. Dinheiro de baixo risco — proteger e, se der, ampliar a janela.</p></div>
+      <div class="rec"><div class="rn2">Comercial</div><h4>O time que fecha</h4><p>81% das mentorias saem pelo time de vendas. A operação comercial é o motor da conversão — não mexer no que fecha.</p></div>
+    </div>
+    <div style="margin:28px 0 10px;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700">▲ Afinar (o custo da escala)</div>
+    <div class="recs reveal">
+      <div class="rec" style="border-left:4px solid var(--gold)"><div class="rn2" style="color:var(--gold)">Prioridade 1</div><h4>Lembretes e dia 2</h4><p>Começar a cascata antes, reforçar o "estamos ao vivo" e criar incentivo de presença pro <b>dia 2</b>, que foi onde o comparecimento cedeu.</p></div>
+      <div class="rec" style="border-left:4px solid var(--gold)"><div class="rn2" style="color:var(--gold)">Prioridade 2</div><h4>Criativos de janeiro</h4><p>Já anotado pela equipe: ver <b>hook rate e retenção</b> e fazer novas versões — o criativo da <b>fofoca</b> e o de <b>vagas de entrada</b> (perfil da Hire).</p></div>
+      <div class="rec" style="border-left:4px solid var(--gold)"><div class="rn2" style="color:var(--gold)">Prioridade 3</div><h4>Rastreio e pesquisa</h4><p>Colocar uma <b>tag na recuperação de carrinho</b> do WhatsApp pra identificar a venda, e melhorar o <b>nº de respostas</b> da pesquisa (ficou em 43%).</p></div>
+    </div>
+  </section>
+
+  <section class="foot" style="border-bottom:none">
+    <div class="foot-links reveal">
+      <a href="https://cardo-jpg.github.io/wnc-dash/" target="_blank">Dashboard do lançamento ao vivo →</a>
+    </div>
+    <div class="sig reveal">Debriefing interno · <b>Cardô Marketing</b> × Hire · Workshop Nova Carreira → Mentoria Moeda Forte · novembro/2026</div>
+    <p class="disclaim reveal">Números da planilha oficial do lançamento (abas Dados Gerais e Custos Financeiros · câmbio R$ 5,40, dólar no início do lançamento). A conferência de tráfego cruza o total da planilha (R$ 157.560) com o gasto lifetime de cada campanha no Meta, fechado em 09/12 (US$ 29.177,57). O lucro de R$ 724.390 é o realizado, com todos os custos fechados (tráfego, comissões, taxas, ferramentas e equipe = R$ 294.600). Possíveis 3 vendas da mentoria atribuídas ao Ads estão pendentes de confirmação. As metas de comparação são as do planejamento do lançamento.</p>
+  </section>
+
+</div>
+
+<script>
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
